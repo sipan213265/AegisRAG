@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisRAG — Offline SOC Copilot</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">⬡</span>
+      <div>
+        <h1>Aegis<span class="accent">RAG</span></h1>
+        <p class="tagline">Offline SOC Analyst Copilot · Foundry Local</p>
+      </div>
+    </div>
+    <div class="status-bar" id="status-bar">
+      <span class="pill offline">● AIR-GAPPED</span>
+      <span class="pill" id="pill-model">model: …</span>
+      <span class="pill" id="pill-kb">kb: …</span>
+    </div>
+  </header>
+
+  <main id="chat">
+    <div class="message assistant">
+      <div class="bubble">
+        <p><strong>AegisRAG online.</strong> I answer strictly from the local
+        knowledge base — incident response playbooks, triage guides and
+        detection references. Every answer cites its sources; retrieved
+        context is scanned for prompt-injection payloads before it ever
+        reaches the model.</p>
+        <p class="hint">Try: <em>"What are the first steps when we detect
+        ransomware?"</em> or <em>"What does Windows event ID 4625 mean?"</em></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <form id="ask-form" autocomplete="off">
+      <input id="query" type="text"
+             placeholder="Ask the SOC knowledge base…" required />
+      <button id="mic" type="button" title="Voice input (on-device STT, English)">🎙</button>
+      <button id="send" type="submit">Send ▸</button>
+    </form>
+    <p class="footnote">100% on-device inference — no data leaves this machine.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
