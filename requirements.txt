@@ -1,0 +1,7 @@
+# Foundry Local SDK — Windows build (WinML hardware acceleration).
+# On macOS/Linux use: foundry-local-sdk
+foundry-local-sdk-winml
+
+fastapi
+uvicorn[standard]
+numpy
