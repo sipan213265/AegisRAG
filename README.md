@@ -14,6 +14,11 @@ Because a RAG system is itself an attack surface, AegisRAG ships with a
 built-in defense layer (**AegisGuard**) against indirect prompt injection —
 the class of attack where a poisoned document hijacks the model.
 
+![AegisGuard quarantining a poisoned document in real time](docs/quarantine.png)
+*AegisGuard catching an indirect prompt-injection attempt live: the
+poisoned chunk is quarantined, never reaches the model, and the analyst
+sees exactly why.*
+
 ## Features
 
 **Hybrid retrieval (vector + BM25, RRF fusion).** Semantic search via
@@ -50,6 +55,11 @@ on CPU). Unlike the browser's Web Speech API — which ships audio to a cloud
 service — transcription happens entirely on the machine, preserving the
 air-gapped guarantee end to end. English speech; the model (~0.7 GB)
 downloads lazily on first mic use.
+
+![Grounded answer with inline citations, per-source similarity and confidence badge](docs/answer.png)
+*A grounded answer: inline citations, per-source similarity bars with BM25
+match tags, and a confidence badge — the assistant's reasoning is
+verifiable, not a black box.*
 
 ## Architecture
 
